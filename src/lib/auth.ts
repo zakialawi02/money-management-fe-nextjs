@@ -22,6 +22,7 @@ export async function loginAction(prevState: Record<string, unknown>, formData: 
         const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
             method: "POST",
             headers: {
+                Accept: "application/json",
                 "Content-Type": "application/json",
             },
             body: JSON.stringify(data),
@@ -103,6 +104,7 @@ export async function registerAction(prevState: Record<string, unknown>, formDat
         const response = await fetch(`${API_BASE_URL}/api/auth/register`, {
             method: "POST",
             headers: {
+                Accept: "application/json",
                 "Content-Type": "application/json",
             },
             body: JSON.stringify(data),
@@ -157,7 +159,7 @@ export async function registerAction(prevState: Record<string, unknown>, formDat
 export async function isTokenValid(token: string): Promise<boolean> {
     try {
         const res = await fetch(`${API_BASE_URL}/api/v1/`, {
-            headers: { Authorization: `Bearer ${token}` },
+            headers: { Accept: "application/json", Authorization: `Bearer ${token}` },
         });
 
         const data = await res.json();
@@ -173,7 +175,7 @@ export async function logoutAction() {
         const token = (await cookies()).get("authToken")?.value;
         await fetch(`${API_BASE_URL}/api/auth/logout`, {
             method: "POST",
-            headers: { Authorization: `Bearer ${token}` },
+            headers: { Accept: "application/json", Authorization: `Bearer ${token}` },
         });
         (await cookies()).delete("authToken");
         (await cookies()).delete("tokenValid");
