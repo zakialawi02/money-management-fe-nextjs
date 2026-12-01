@@ -49,7 +49,8 @@ export default async function StreamReportPage(props: {
               <p className="text-sm">Name: {account?.name}</p>
               <p className="text-sm">Description: {account?.description}</p>
               <p className="text-sm">
-                Balance: {formatCurrency(account?.balance)}
+                Balance at end of {format(new Date(date), "MMMM yyyy")}:{" "}
+                {formatCurrency(total_amount?.balance_end ?? 0)}
               </p>
             </CardContent>
           </Card>
