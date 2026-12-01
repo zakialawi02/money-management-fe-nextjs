@@ -10,6 +10,7 @@ export async function myUser() {
     const token = (await cookies()).get("authToken")?.value;
     const res = await fetch(`${API_BASE_URL}/api/v1/user`, {
       headers: {
+        Accept: "application/json",
         Authorization: `Bearer ${token}`,
       },
     });
@@ -48,6 +49,7 @@ export async function createAccountAction(prev: Account, formData: FormData) {
     const res = await fetch(`${API_BASE_URL}/api/v1/accounts`, {
       method: "POST",
       headers: {
+        Accept: "application/json",
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
@@ -77,6 +79,7 @@ export async function deleteAccountAction(id: string) {
     const res = await fetch(`${API_BASE_URL}/api/v1/accounts/${id}`, {
       method: "DELETE",
       headers: {
+        Accept: "application/json",
         Authorization: `Bearer ${token}`,
       },
     });
@@ -103,6 +106,7 @@ export async function getAccounts() {
     const response = await fetch(`${API_BASE_URL}/api/v1/accounts`, {
       method: "GET",
       headers: {
+        Accept: "application/json",
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
@@ -143,6 +147,7 @@ export async function getAccount(accountId: string) {
       {
         method: "GET",
         headers: {
+          Accept: "application/json",
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
@@ -176,6 +181,7 @@ export async function updateAccountAction(prev: Account, formData: FormData) {
     const res = await fetch(`${API_BASE_URL}/api/v1/accounts/${data.id}`, {
       method: "PUT",
       headers: {
+        Accept: "application/json",
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
@@ -208,6 +214,7 @@ export async function getTransactions(accountId: string, dateParam?: string) {
       {
         method: "GET",
         headers: {
+          Accept: "application/json",
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
@@ -230,6 +237,7 @@ export async function getTransactionCategories() {
     const token = (await cookies()).get("authToken")?.value;
     const res = await fetch(`${API_BASE_URL}/api/v1/transactions_category`, {
       headers: {
+        Accept: "application/json",
         Authorization: `Bearer ${token}`,
       },
     });
@@ -268,6 +276,7 @@ export async function storeTransactionAction(
     const res = await fetch(`${API_BASE_URL}/api/v1/transactions`, {
       method: "POST",
       headers: {
+        Accept: "application/json",
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
@@ -298,6 +307,7 @@ export async function deleteTransactionAction(id: string) {
     const res = await fetch(`${API_BASE_URL}/api/v1/transactions/${id}`, {
       method: "DELETE",
       headers: {
+        Accept: "application/json",
         Authorization: `Bearer ${token}`,
       },
     });
@@ -329,6 +339,7 @@ export async function getShareStreamLink(
     const res = await fetch(`${API_BASE_URL}/api/v1/get-streams-url`, {
       method: "POST",
       headers: {
+        Accept: "application/json",
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
@@ -363,6 +374,7 @@ export async function getStreamReport(encryptedUrl: string) {
       {
         method: "GET",
         headers: {
+          Accept: "application/json",
           Authorization: `Bearer ${token}`,
         },
       }
@@ -399,6 +411,7 @@ export async function getDownloadUrl(
     {
       method: "GET",
       headers: {
+        Accept: "application/json",
         Authorization: `Bearer ${token}`,
       },
     }

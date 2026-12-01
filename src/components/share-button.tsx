@@ -17,6 +17,7 @@ const ShareButton = ({ userId, accountId, date }: Props) => {
         {
           method: "POST",
           headers: {
+            Accept: "application/json",
             "Content-Type": "application/json",
             Authorization: `Bearer ${localStorage.getItem("authToken")}`,
           },
